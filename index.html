@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1677ff">
+  <title>眼视光中心 ERP</title>
+  <link rel="stylesheet" href="css/style.css?v=20260825-035016">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <span class="app-title">眼视光 ERP</span>
+      <button class="store-selector" title="选择门店" id="storeSelectorBtn">
+        <span class="store-name">爱眼城眼镜总店</span>
+        <span class="caret">▾</span>
+      </button>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="themeToggleBtn" title="切换主题">🌓</button>
+      <button class="icon-btn" id="fontToggleBtn" title="切换字号">A</button>
+      <button class="user-chip" id="userChipBtn" title="当前用户">
+        <span class="user-avatar">👤</span>
+        <span class="user-name" id="userName">未登录</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="view" class="app-view"></main>
+
+  <nav class="tabbar" id="tabbar">
+    <a class="tab-item" data-route="dashboard" href="#/dashboard">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">首页</span>
+    </a>
+    <a class="tab-item" data-route="features" href="#/features">
+      <span class="tab-icon">🧩</span>
+      <span class="tab-label">功能</span>
+    </a>
+    <a class="tab-item" data-route="stats" href="#/stats">
+      <span class="tab-icon">📊</span>
+      <span class="tab-label">统计</span>
+    </a>
+    <a class="tab-item" data-route="me" href="#/me">
+      <span class="tab-icon">👤</span>
+      <span class="tab-label">我的</span>
+    </a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 脚本引入顺序（分层加载，严禁错位）：
+       [层1 UI]      ui.js
+       [层2 存储]    storage/adapter.js → storage/supabase-adapter.js
+       [层3 服务-基础] backup.js → auth.js → roles.js → account.js → recycle.js
+       [层4 服务-业务] dashboard.js / customer.js / prescription.js / inventory.js
+                      sku-helper.js / order.js
+       [层5 AI]      ai/adapter.js → ai/frame-selector.js
+                      → ai/prescription-review.js → ai/myopia-forecast.js
+                      → ai/scripts-helper.js → ai/restock-advisor.js → ai/smoke.js
+       [层6 页面]    pages/dashboard.js → pages/features.js
+                      pages/customer-list.js → pages/customer-form.js → pages/customer-detail.js
+                      pages/optometry-list.js → pages/optometry-form.js → pages/optometry-detail.js
+                      pages/inventory-list.js → pages/inventory-adjust.js
+                      pages/order-list.js → pages/order-form.js → pages/order-detail.js
+                      pages/me-accounts.js → pages/me-trash.js
+       [层7 入口]    app.js
+  -->
+  <script src="js/ui.js?v=20260825-035016"></script>
+  <script src="js/storage/adapter.js?v=20260825-035016"></script>
+  <script src="js/storage/supabase-adapter.js?v=20260825-035016"></script>
+  <script src="js/services/backup.js?v=20260825-035016"></script>
+  <script src="js/services/auth.js?v=20260825-035016"></script>
+  <script src="js/services/roles.js?v=20260825-035016"></script>
+  <script src="js/services/account.js?v=20260825-035016"></script>
+  <script src="js/services/recycle.js?v=20260825-035016"></script>
+  <script src="js/services/dashboard.js?v=20260825-035016"></script>
+  <script src="js/services/customer.js?v=20260825-035016"></script>
+  <script src="js/services/prescription.js?v=20260825-035016"></script>
+  <script src="js/services/inventory.js?v=20260825-035016"></script>
+  <script src="js/services/sku-helper.js?v=20260825-035016"></script>
+  <script src="js/services/order.js?v=20260825-035016"></script>
+  <script src="js/ai/adapter.js?v=20260825-035016"></script>
+  <script src="js/ai/frame-selector.js?v=20260825-035016"></script>
+  <script src="js/ai/prescription-review.js?v=20260825-035016"></script>
+  <script src="js/ai/myopia-forecast.js?v=20260825-035016"></script>
+  <script src="js/ai/scripts-helper.js?v=20260825-035016"></script>
+  <script src="js/ai/restock-advisor.js?v=20260825-035016"></script>
+  <script src="js/ai/smoke.js?v=20260825-035016"></script>
+  <script src="js/pages/dashboard.js?v=20260825-035016"></script>
+  <script src="js/pages/features.js?v=20260825-035016"></script>
+  <script src="js/pages/customer-list.js?v=20260825-035016"></script>
+  <script src="js/pages/customer-form.js?v=20260825-035016"></script>
+  <script src="js/pages/customer-detail.js?v=20260825-035016"></script>
+  <script src="js/pages/optometry-list.js?v=20260825-035016"></script>
+  <script src="js/pages/optometry-form.js?v=20260825-035016"></script>
+  <script src="js/pages/optometry-detail.js?v=20260825-035016"></script>
+  <script src="js/pages/inventory-list.js?v=20260825-035016"></script>
+  <script src="js/pages/inventory-adjust.js?v=20260825-035016"></script>
+  <script src="js/pages/order-list.js?v=20260825-035016"></script>
+  <script src="js/pages/order-form.js?v=20260825-035016"></script>
+  <script src="js/pages/order-detail.js?v=20260825-035016"></script>
+  <script src="js/pages/me-accounts.js?v=20260825-035016"></script>
+  <script src="js/pages/me-trash.js?v=20260825-035016"></script>
+  <script src="js/app.js?v=20260825-035016"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>加载中…</title>
+<script>
+  // GitHub Pages: 当用户访问 <domain>/<任何路径>，先走到 404，再重定向回 index.html
+  // 保留原 query + hash
+  var l = window.location;
+  var p = l.pathname;
+  var q = l.search;
+  var h = l.hash;
+  // 避免死循环：如果已经在 index.html 就不动
+  if (p.indexOf('/index.html') < 0 && p !== '/') {
+    // 把任意 subpath 写到 sessionStorage，SPA 内后续如果想恢复可以自己读
+    try { sessionStorage.setItem('gh-refer', p + q + h); } catch (e) {}
+    l.replace(l.origin + '/index.html' + q + h);
+  }
+</script>
+</head><body></body></html>

@@ -1,0 +1,3 @@
+build_ts=20260825-035016
+git_sha=n/a
+note=Optical ERP H5 SPA (localStorage default, Supabase adapter reserved).
